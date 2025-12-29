@@ -1,0 +1,111 @@
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background-color: var(--card);
+    /* Slate 800 */
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1rem;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 50;
+    transition: all 0.3s ease;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0 1rem;
+    /* Match navItem padding */
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    gap: 0.5rem;
+    overflow-y: auto;
+    /* Allow scrolling if menu is long */
+    flex: 1;
+    /* Occupy remaining space */
+}
+
+.navItem {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all 0.2s;
+    font-weight: 500;
+    min-height: 48px;
+    /* Targer touch size */
+    font-size: 0.95rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.navItem:hover {
+    background-color: var(--muted);
+    color: var(--foreground);
+    transform: translateX(4px);
+}
+
+.navItem.active {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    font-weight: 600;
+    box-shadow: var(--shadow);
+}
+
+.navItem svg {
+    width: 22px;
+    height: 22px;
+}
+
+.overlay {
+    display: none;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+        width: 80%;
+        max-width: 300px;
+        box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .overlay {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 40;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .overlay.visible {
+        opacity: 1;
+        visibility: visible;
+    }
+}

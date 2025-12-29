@@ -1,0 +1,95 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    font-weight: 600;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border: 1px solid transparent;
+    outline: none;
+    gap: 0.5rem;
+    letter-spacing: 0.01em;
+}
+
+.sm {
+    font-size: 0.75rem;
+    padding: 0.5rem 1rem;
+}
+
+.md {
+    font-size: 0.875rem;
+    padding: 0.625rem 1.25rem;
+}
+
+.lg {
+    font-size: 1rem;
+    padding: 0.75rem 1.5rem;
+}
+
+.button:focus-visible {
+    box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.primary {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+.primary:not(:disabled):hover {
+    filter: brightness(110%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.secondary {
+    background-color: var(--muted);
+    color: var(--foreground);
+}
+
+.secondary:not(:disabled):hover {
+    background-color: #e2e8f0;
+    /* Darker muted */
+}
+
+.outline {
+    background-color: transparent;
+    border: 1px solid var(--border);
+    color: var(--foreground);
+}
+
+.outline:not(:disabled):hover {
+    background-color: var(--muted);
+    border-color: var(--foreground);
+}
+
+.ghost {
+    background-color: transparent;
+    color: var(--foreground);
+}
+
+.ghost:not(:disabled):hover {
+    background-color: var(--muted);
+}
+
+.link {
+    background-color: transparent;
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    padding: 0;
+}
+
+.link:hover {
+    opacity: 0.8;
+}
+
+.fullWidth {
+    width: 100%;
+}
